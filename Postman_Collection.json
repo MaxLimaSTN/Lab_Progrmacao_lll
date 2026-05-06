@@ -1,0 +1,287 @@
+{
+  "info": {
+    "name": "CRUD Matrizes",
+    "description": "API CRUD para operações com matrizes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Matrizes",
+      "item": [
+        {
+          "name": "Listar Todas Matrizes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/matrizes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "matrizes"]
+            }
+          }
+        },
+        {
+          "name": "Obter Matriz por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/matrizes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "matrizes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Criar Nova Matriz",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Matriz Teste\",\n  \"dimensao_linhas\": 2,\n  \"dimensao_colunas\": 2,\n  \"valores\": [[1, 2], [3, 4]],\n  \"descricao\": \"Uma matriz de teste\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/matrizes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "matrizes"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Matriz",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Matriz Atualizada\",\n  \"valores\": [[10, 20], [30, 40]],\n  \"descricao\": \"Matriz atualizada\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/matrizes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "matrizes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Matriz",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/matrizes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "matrizes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operações",
+      "item": [
+        {
+          "name": "Listar Todas Operações",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes"]
+            }
+          }
+        },
+        {
+          "name": "Obter Operação por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Criar Transposição",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome_operacao\": \"Transposição de Teste\",\n  \"tipo_operacao\": \"transposicao\",\n  \"matriz1_id\": 1,\n  \"descricao\": \"Transpor a matriz 1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes"]
+            }
+          }
+        },
+        {
+          "name": "Calcular Determinante 2x2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome_operacao\": \"Determinante Teste\",\n  \"tipo_operacao\": \"determinante_2x2\",\n  \"matriz1_id\": 1,\n  \"descricao\": \"Calcular determinante da matriz 1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes"]
+            }
+          }
+        },
+        {
+          "name": "Soma de Matrizes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome_operacao\": \"Soma A + B\",\n  \"tipo_operacao\": \"soma\",\n  \"matriz1_id\": 1,\n  \"matriz2_id\": 2,\n  \"descricao\": \"Somar matriz 1 com matriz 2\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes"]
+            }
+          }
+        },
+        {
+          "name": "Multiplicação de Matrizes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome_operacao\": \"Multiplicação A × B\",\n  \"tipo_operacao\": \"multiplicacao\",\n  \"matriz1_id\": 1,\n  \"matriz2_id\": 2,\n  \"descricao\": \"Multiplicar matriz 1 por matriz 2\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes"]
+            }
+          }
+        },
+        {
+          "name": "Rotação 90°",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome_operacao\": \"Rotação 90° da Matriz\",\n  \"tipo_operacao\": \"rotacao_90\",\n  \"matriz1_id\": 1,\n  \"descricao\": \"Rotacionar a matriz 1 em 90 graus\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Operação",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome_operacao\": \"Operação Atualizada\",\n  \"descricao\": \"Descrição atualizada\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Operação",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/operacoes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "operacoes", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

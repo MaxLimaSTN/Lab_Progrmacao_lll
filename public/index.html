@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Matrizes - Operações Matemáticas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔷 CRUD de Matrizes</h1>
+            <p>Sistema de Gerenciamento e Operações com Matrizes</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="matrizes">Matrizes</button>
+            <button class="tab-btn" data-tab="operacoes">Operações</button>
+        </nav>
+
+        <!-- SEÇÃO MATRIZES -->
+        <section id="matrizes-tab" class="tab-content active">
+            <div class="tab-container">
+                <div class="form-section">
+                    <h2>Criar/Editar Matriz</h2>
+                    <form id="matrizForm">
+                        <input type="hidden" id="matrizId">
+                        
+                        <div class="form-group">
+                            <label for="matrizNome">Nome da Matriz:</label>
+                            <input type="text" id="matrizNome" placeholder="Ex: Matriz A" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="matrizLinhas">Linhas:</label>
+                                <input type="number" id="matrizLinhas" min="1" max="10" value="2" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="matrizColunas">Colunas:</label>
+                                <input type="number" id="matrizColunas" min="1" max="10" value="2" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="matrizDescricao">Descrição:</label>
+                            <textarea id="matrizDescricao" placeholder="Descreva a matriz"></textarea>
+                        </div>
+
+                        <div class="matriz-input" id="matrizInputContainer"></div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-primary">Salvar Matriz</button>
+                            <button type="button" class="btn btn-secondary" onclick="limparFormMatriz()">Limpar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="list-section">
+                    <h2>Matrizes Cadastradas</h2>
+                    <div id="matrizList" class="lista-items">
+                        <p>Carregando matrizes...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO OPERAÇÕES -->
+        <section id="operacoes-tab" class="tab-content">
+            <div class="tab-container">
+                <div class="form-section">
+                    <h2>Realizar Operação com Matrizes</h2>
+                    <form id="operacaoForm">
+                        <input type="hidden" id="operacaoId">
+                        
+                        <div class="form-group">
+                            <label for="operacaoNome">Nome da Operação:</label>
+                            <input type="text" id="operacaoNome" placeholder="Ex: Soma A+B" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="operacaoTipo">Tipo de Operação:</label>
+                            <select id="operacaoTipo" required onchange="atualizarOpcoesBaterMatrizes()">
+                                <option value="">-- Selecione uma operação --</option>
+                                <option value="transposicao">Transposição</option>
+                                <option value="determinante_2x2">Determinante (2x2)</option>
+                                <option value="rotacao_90">Rotação 90°</option>
+                                <option value="soma">Soma de Matrizes</option>
+                                <option value="multiplicacao">Multiplicação de Matrizes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="operacaoMatriz1">Matriz 1:</label>
+                            <select id="operacaoMatriz1" required>
+                                <option value="">Carregando...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="matriz2Group" style="display:none;">
+                            <label for="operacaoMatriz2">Matriz 2:</label>
+                            <select id="operacaoMatriz2">
+                                <option value="">Selecione uma matriz</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="operacaoDescricao">Descrição:</label>
+                            <textarea id="operacaoDescricao" placeholder="Descreva a operação"></textarea>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-primary">Executar Operação</button>
+                            <button type="button" class="btn btn-secondary" onclick="limparFormOperacao()">Limpar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="list-section">
+                    <h2>Operações Realizadas</h2>
+                    <div id="operacaoList" class="lista-items">
+                        <p>Carregando operações...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de Visualização -->
+    <div id="modalMatriz" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('modalMatriz')">&times;</span>
+            <h2 id="modalTitulo">Visualizar Matriz</h2>
+            <div id="modalCorpo"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
